@@ -1,0 +1,1234 @@
+{
+ "genere_le": "2026-12-08",
+ "themes": [
+  "Rock",
+  "Tubes du moment",
+  "Variété française",
+  "Électro"
+ ],
+ "morceaux": [
+  {
+   "id": 3784724892,
+   "titre": "Talk To You (ft. 54 Ultra)",
+   "artiste": "ANOTR",
+   "album": "Talk To You (ft. 54 Ultra)",
+   "annee": 2026,
+   "genre": "Electro",
+   "rang": 968286,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/ab1abe2d073bf5a55943ccc6dff8bcdc/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 82715364,
+   "titre": "Skyfall",
+   "artiste": "Adele",
+   "album": "Skyfall",
+   "annee": 2012,
+   "genre": "Alternative",
+   "rang": 954166,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/81e6d7baa7f47b804704922412e7a014/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4034126871,
+   "titre": "Été avec toi",
+   "artiste": "Adèle Castillon",
+   "album": "Été avec toi",
+   "annee": 2026,
+   "genre": "Pop",
+   "rang": 995689,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/cbfd04fb7bf792323de82023bbf974bd/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4048535471,
+   "titre": "Tchiki",
+   "artiste": "Aya Nakamura",
+   "album": "Destinée Supremacy",
+   "annee": 2026,
+   "genre": "Musique africaine",
+   "rang": 990977,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/d3f1894639bfe302d254a76126787b3d/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 2485113,
+   "titre": "Ave Maria",
+   "artiste": "Beyoncé",
+   "album": "I AM...SASHA FIERCE",
+   "annee": 2008,
+   "genre": "Pop",
+   "rang": 934961,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/1f0450a010b5a825194d7ca00b3067ab/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 2553265,
+   "titre": "Halo",
+   "artiste": "Beyoncé",
+   "album": "I AM...SASHA FIERCE",
+   "annee": 2008,
+   "genre": "Rap/Hip Hop",
+   "rang": 944434,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/7cf0bdc409e7a7898c745bf0244df312/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 24136731,
+   "titre": "Rockin' Around The Christmas Tree",
+   "artiste": "Brenda Lee",
+   "album": "Christmas Cookies",
+   "annee": 2001,
+   "genre": null,
+   "rang": 996354,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/43fc7653ad99c1cc86334fa48b9532f1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 3129775,
+   "titre": "Around the World",
+   "artiste": "Daft Punk",
+   "album": "Homework",
+   "annee": 1997,
+   "genre": "Dance",
+   "rang": 830730,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/b870579c8650cd59b1cce656dde2ef17/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 3129772,
+   "titre": "Da Funk",
+   "artiste": "Daft Punk",
+   "album": "Homework",
+   "annee": 1997,
+   "genre": "Dance",
+   "rang": 776740,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/b870579c8650cd59b1cce656dde2ef17/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 3135555,
+   "titre": "Digital Love",
+   "artiste": "Daft Punk",
+   "album": "Discovery",
+   "annee": 2001,
+   "genre": "Electro",
+   "rang": 758096,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 66609426,
+   "titre": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)",
+   "artiste": "Daft Punk",
+   "album": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)",
+   "annee": 2013,
+   "genre": "Electro",
+   "rang": 954234,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/bc49adb87758e0c8c4e508a9c5cce85d/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment",
+    "Électro"
+   ]
+  },
+  {
+   "id": 67238735,
+   "titre": "Get Lucky (feat. Pharrell Williams and Nile Rodgers)",
+   "artiste": "Daft Punk",
+   "album": "Random Access Memories",
+   "annee": 2013,
+   "genre": "Dance",
+   "rang": 877635,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/311bba0fc112d15f72c8b5a65f0456c1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 67238730,
+   "titre": "Giorgio by Moroder",
+   "artiste": "Daft Punk",
+   "album": "Random Access Memories",
+   "annee": 2013,
+   "genre": "Dance",
+   "rang": 793082,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/311bba0fc112d15f72c8b5a65f0456c1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 67238728,
+   "titre": "Give Life Back to Music",
+   "artiste": "Daft Punk",
+   "album": "Random Access Memories",
+   "annee": 2013,
+   "genre": "Dance",
+   "rang": 755639,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/311bba0fc112d15f72c8b5a65f0456c1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 3135556,
+   "titre": "Harder, Better, Faster, Stronger",
+   "artiste": "Daft Punk",
+   "album": "Discovery",
+   "annee": 2001,
+   "genre": "Electro",
+   "rang": 810329,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 67238732,
+   "titre": "Instant Crush (feat. Julian Casablancas)",
+   "artiste": "Daft Punk",
+   "album": "Random Access Memories",
+   "annee": 2013,
+   "genre": "Dance",
+   "rang": 972797,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/311bba0fc112d15f72c8b5a65f0456c1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 67238733,
+   "titre": "Lose Yourself to Dance (feat. Pharrell Williams)",
+   "artiste": "Daft Punk",
+   "album": "Random Access Memories",
+   "annee": 2013,
+   "genre": "Dance",
+   "rang": 843964,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/311bba0fc112d15f72c8b5a65f0456c1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 3135553,
+   "titre": "One More Time",
+   "artiste": "Daft Punk",
+   "album": "Discovery",
+   "annee": 2001,
+   "genre": "Electro",
+   "rang": 934309,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 3135561,
+   "titre": "Something About Us",
+   "artiste": "Daft Punk",
+   "album": "Discovery",
+   "annee": 2001,
+   "genre": "Electro",
+   "rang": 817122,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 67238734,
+   "titre": "Touch (feat. Paul Williams)",
+   "artiste": "Daft Punk",
+   "album": "Random Access Memories",
+   "annee": 2013,
+   "genre": "Dance",
+   "rang": 790616,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/311bba0fc112d15f72c8b5a65f0456c1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 3135563,
+   "titre": "Veridis Quo",
+   "artiste": "Daft Punk",
+   "album": "Discovery",
+   "annee": 2001,
+   "genre": "Electro",
+   "rang": 917316,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 67238731,
+   "titre": "Within",
+   "artiste": "Daft Punk",
+   "album": "Random Access Memories",
+   "annee": 2013,
+   "genre": "Dance",
+   "rang": 764179,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/311bba0fc112d15f72c8b5a65f0456c1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Électro"
+   ]
+  },
+  {
+   "id": 3602074142,
+   "titre": "Choosin' Texas",
+   "artiste": "Ella Langley",
+   "album": "Choosin' Texas",
+   "annee": 2025,
+   "genre": "Country",
+   "rang": 978085,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/749ad2ad7609ec768e342bec41078095/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4388103181,
+   "titre": "DEUX",
+   "artiste": "GADBOY",
+   "album": "DEUX",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 987423,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/ca047a5371f073d3c38f5054c6873ec7/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 89701819,
+   "titre": "La rivière de notre enfance (with Michel Sardou)",
+   "artiste": "Garou",
+   "album": "Le Meilleur",
+   "annee": 2014,
+   "genre": "Chanson française",
+   "rang": 738562,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/953dc9c220983c5bc75eea0aabe2c529/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 4019797791,
+   "titre": "Movin' To The Sun",
+   "artiste": "HUGEL",
+   "album": "Movin' To The Sun",
+   "annee": 2026,
+   "genre": "Electro",
+   "rang": 971093,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/021770bfdd65ae5978680a8e3b9e8899/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4246731441,
+   "titre": "Nouméa",
+   "artiste": "Jok'air",
+   "album": "Nouméa",
+   "annee": 2026,
+   "genre": "Pop",
+   "rang": 977380,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/cc955a784400d5d6bc116853f5eccc42/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4447232771,
+   "titre": "Cortège",
+   "artiste": "Jul",
+   "album": "Rien à prouver",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 991087,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5e7892d770f27e5462aa8518cbbd9d66/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4447232711,
+   "titre": "Inguérissable",
+   "artiste": "Jul",
+   "album": "Rien à prouver",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 995964,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5e7892d770f27e5462aa8518cbbd9d66/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4447232721,
+   "titre": "J'm'en fais un",
+   "artiste": "Jul",
+   "album": "Rien à prouver",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 994314,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5e7892d770f27e5462aa8518cbbd9d66/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4447232741,
+   "titre": "Je pète les plombs",
+   "artiste": "Jul",
+   "album": "Rien à prouver",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 995836,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5e7892d770f27e5462aa8518cbbd9d66/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4395896411,
+   "titre": "Ma préférée",
+   "artiste": "Jul",
+   "album": "Ma préférée",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 999063,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5e7164aadec75ecd004e8e331e7256fb/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4447232731,
+   "titre": "Paixão",
+   "artiste": "Jul",
+   "album": "Rien à prouver",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 995708,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5e7892d770f27e5462aa8518cbbd9d66/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4447232751,
+   "titre": "Xavi/Iniesta",
+   "artiste": "Jul",
+   "album": "Rien à prouver",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 994693,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5e7892d770f27e5462aa8518cbbd9d66/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4342358342,
+   "titre": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+   "artiste": "Justice",
+   "album": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+   "annee": 2026,
+   "genre": "Electro",
+   "rang": 977567,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4208859922,
+   "titre": "BbY WOW",
+   "artiste": "KAROL G",
+   "album": "NO ME ARREPIENTO DE SENTIR TANTO",
+   "annee": 2026,
+   "genre": "Latino",
+   "rang": 974722,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/f794dd1931dac42fc13f938850b686c6/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4382329891,
+   "titre": "Dedans",
+   "artiste": "L2B ",
+   "album": "FAST LIFE",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 985023,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/29127c7c19241ef4cdbe1833bd4e47fe/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4420857101,
+   "titre": "Roulette Russe",
+   "artiste": "Lagui",
+   "album": "Roulette Russe",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 986279,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/37d49bbcb0f1af5c0282670eb40581bb/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4453499411,
+   "titre": "INTENSE",
+   "artiste": "Laylow",
+   "album": "Intense",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 999470,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/308e016ff8f9312659433341ed9340d2/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4048380931,
+   "titre": "Amiri",
+   "artiste": "Le Crime",
+   "album": "Casus Belli",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 992951,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/fa93568232a634fba9e698b3f3e5eab8/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4048381021,
+   "titre": "Bodycount",
+   "artiste": "Le Crime",
+   "album": "Casus Belli",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 973326,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/fa93568232a634fba9e698b3f3e5eab8/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 3940103361,
+   "titre": "Pineapple",
+   "artiste": "Leto",
+   "album": "Pineapple",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 997123,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/49628c81881f67a76bab8b8f22133b31/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 62710442,
+   "titre": "All I Want for Christmas Is You",
+   "artiste": "Mariah Carey",
+   "album": "Merry Christmas",
+   "annee": 1994,
+   "genre": "Pop",
+   "rang": 986710,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4763165,
+   "titre": "Beat It",
+   "artiste": "Michael Jackson",
+   "album": "Michael Jackson's This Is It",
+   "annee": 2009,
+   "genre": "Pop",
+   "rang": 970264,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/a0ad67d1beb761f2cb9f8b60e5bcf07a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4603408,
+   "titre": "Billie Jean",
+   "artiste": "Michael Jackson",
+   "album": "Michael Jackson's This Is It",
+   "annee": 2009,
+   "genre": "Pop",
+   "rang": 971418,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/a0ad67d1beb761f2cb9f8b60e5bcf07a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 774810102,
+   "titre": "Afrique adieu",
+   "artiste": "Michel Sardou",
+   "album": "L'album de sa vie 50 titres",
+   "annee": 2019,
+   "genre": "Pop",
+   "rang": 749342,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e3c2c946a65b7944a8dd310ce8b96e8c/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 908789,
+   "titre": "En chantant",
+   "artiste": "Michel Sardou",
+   "album": "En Chantant",
+   "annee": 2004,
+   "genre": "Pop",
+   "rang": 782263,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/958ffeca4c15633a7cb800ca70d20d16/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 774810272,
+   "titre": "Je vais t'aimer",
+   "artiste": "Michel Sardou",
+   "album": "L'album de sa vie 50 titres",
+   "annee": 2019,
+   "genre": "Pop",
+   "rang": 809767,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e3c2c946a65b7944a8dd310ce8b96e8c/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 882932,
+   "titre": "Je viens du Sud",
+   "artiste": "Michel Sardou",
+   "album": "Les Lacs Du Connemara",
+   "annee": 2004,
+   "genre": "Pop",
+   "rang": 716074,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e53e5f3d98300714b72dbe6903292035/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 908790,
+   "titre": "Je vole",
+   "artiste": "Michel Sardou",
+   "album": "En Chantant",
+   "annee": 2004,
+   "genre": "Pop",
+   "rang": 696752,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/958ffeca4c15633a7cb800ca70d20d16/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 2294374,
+   "titre": "La java de Broadway",
+   "artiste": "Michel Sardou",
+   "album": "La Java De Broadway",
+   "annee": 2004,
+   "genre": "Pop",
+   "rang": 764557,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/6c5dc2b8101a971f5cb1c1a970f767ef/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 1086370,
+   "titre": "La maladie d'amour",
+   "artiste": "Michel Sardou",
+   "album": "La Maladie D'Amour",
+   "annee": 2004,
+   "genre": "Pop",
+   "rang": 763445,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/a1902bc0ac20438c8d248ecadda6a018/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 774810282,
+   "titre": "Le France",
+   "artiste": "Michel Sardou",
+   "album": "L'album de sa vie 50 titres",
+   "annee": 2019,
+   "genre": "Pop",
+   "rang": 695196,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e3c2c946a65b7944a8dd310ce8b96e8c/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 882920,
+   "titre": "Les lacs du Connemara",
+   "artiste": "Michel Sardou",
+   "album": "Les Lacs Du Connemara",
+   "annee": 2004,
+   "genre": "Pop",
+   "rang": 897352,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e53e5f3d98300714b72dbe6903292035/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 882929,
+   "titre": "Musica",
+   "artiste": "Michel Sardou",
+   "album": "Les Lacs Du Connemara",
+   "annee": 2004,
+   "genre": "Pop",
+   "rang": 649639,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e53e5f3d98300714b72dbe6903292035/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 2122907,
+   "titre": "Musulmanes",
+   "artiste": "Michel Sardou",
+   "album": "Musulmanes",
+   "annee": 2008,
+   "genre": "Pop",
+   "rang": 667884,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/836ec09b77e4f2d22193507de3ba3b77/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 908813,
+   "titre": "Rouge",
+   "artiste": "Michel Sardou",
+   "album": "Rouge",
+   "annee": 2008,
+   "genre": "Pop",
+   "rang": 701905,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/937a0a926122887bf2262a7a4b810100/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 774810292,
+   "titre": "Vladimir Ilitch",
+   "artiste": "Michel Sardou",
+   "album": "L'album de sa vie 50 titres",
+   "annee": 2019,
+   "genre": "Pop",
+   "rang": 659840,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e3c2c946a65b7944a8dd310ce8b96e8c/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 882931,
+   "titre": "Être une femme",
+   "artiste": "Michel Sardou",
+   "album": "Les Lacs Du Connemara",
+   "annee": 2004,
+   "genre": "Pop",
+   "rang": 831327,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e53e5f3d98300714b72dbe6903292035/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Variété française"
+   ]
+  },
+  {
+   "id": 3650665212,
+   "titre": "ONE TRACK MIND",
+   "artiste": "Naïka",
+   "album": "ONE TRACK MIND",
+   "annee": 2026,
+   "genre": "Alternative",
+   "rang": 986911,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/394843b3373ccccf7984d20aac64bcab/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 60200391,
+   "titre": "Just Give Me a Reason (feat. Nate Ruess)",
+   "artiste": "P!nk",
+   "album": "The Truth About Love",
+   "annee": 2012,
+   "genre": "Pop",
+   "rang": 986564,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/a43e104f2ff2872df2e1bf4207b6b5e6/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4092326581,
+   "titre": "A Kind of Magic",
+   "artiste": "Queen",
+   "album": "Greatest Hits II",
+   "annee": 1991,
+   "genre": "Rock",
+   "rang": 849006,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/9a3d400b9397879df564df1d0a66c69a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4092324041,
+   "titre": "Another One Bites The Dust",
+   "artiste": "Queen",
+   "album": "The Game",
+   "annee": 1980,
+   "genre": "Rock",
+   "rang": 918200,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/156c197582a4d4b40e17d72b79d3df62/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4091937401,
+   "titre": "Bohemian Rhapsody",
+   "artiste": "Queen",
+   "album": "A Night At The Opera",
+   "annee": 1975,
+   "genre": "Rock",
+   "rang": 958949,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/0b56f4eee05fa1ea753c5654b2cdb70c/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4091932161,
+   "titre": "Cool Cat",
+   "artiste": "Queen",
+   "album": "Hot Space (Deluxe Edition)",
+   "annee": 1982,
+   "genre": "Rock",
+   "rang": 754402,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/051352b56a65f61a396e22bd5ec0687a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4091936691,
+   "titre": "Crazy Little Thing Called Love",
+   "artiste": "Queen",
+   "album": "Bohemian Rhapsody (The Original Soundtrack)",
+   "annee": 2018,
+   "genre": "Rock",
+   "rang": 769459,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5bbfab8ae2def08b9d58932b5e6121a4/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4092329741,
+   "titre": "Don't Stop Me Now",
+   "artiste": "Queen",
+   "album": "Jazz",
+   "annee": 1978,
+   "genre": "Rock",
+   "rang": 942478,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/4b8ab9c1f112b63c07e3983b98e98006/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4092323401,
+   "titre": "I Want It All (Single Version)",
+   "artiste": "Queen",
+   "album": "The Miracle (Collector's Edition)",
+   "annee": 2022,
+   "genre": "Rock",
+   "rang": 783007,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/154713f9b1b57b19f4f415f38a794879/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4092335521,
+   "titre": "I Want to Break Free",
+   "artiste": "Queen",
+   "album": "The Works",
+   "annee": 1984,
+   "genre": "Rock",
+   "rang": 815586,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e292eacc66bc3c9cd174a20db4c36531/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4092326621,
+   "titre": "I Want to Break Free (Single Remix)",
+   "artiste": "Queen",
+   "album": "Greatest Hits II",
+   "annee": 1991,
+   "genre": "Rock",
+   "rang": 771234,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/9a3d400b9397879df564df1d0a66c69a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4091936641,
+   "titre": "Killer Queen",
+   "artiste": "Queen",
+   "album": "Bohemian Rhapsody (The Original Soundtrack)",
+   "annee": 2018,
+   "genre": "Rock",
+   "rang": 828086,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5bbfab8ae2def08b9d58932b5e6121a4/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4092326601,
+   "titre": "Radio Ga Ga",
+   "artiste": "Queen",
+   "album": "Greatest Hits II",
+   "annee": 1991,
+   "genre": "Rock",
+   "rang": 873744,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/9a3d400b9397879df564df1d0a66c69a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4091936611,
+   "titre": "Somebody To Love",
+   "artiste": "Queen",
+   "album": "Bohemian Rhapsody (The Original Soundtrack)",
+   "annee": 2018,
+   "genre": "Rock",
+   "rang": 832516,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5bbfab8ae2def08b9d58932b5e6121a4/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4092348411,
+   "titre": "Thank God It's Christmas",
+   "artiste": "Queen",
+   "album": "Greatest Hits III",
+   "annee": 1999,
+   "genre": "Rock",
+   "rang": 962164,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/ab2e63f5958049e7c8eb48a11596b002/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4092326741,
+   "titre": "The Show Must Go On",
+   "artiste": "Queen",
+   "album": "Greatest Hits II",
+   "annee": 1991,
+   "genre": "Rock",
+   "rang": 867070,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/9a3d400b9397879df564df1d0a66c69a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4091932171,
+   "titre": "Under Pressure (feat. David Bowie)",
+   "artiste": "Queen",
+   "album": "Hot Space (Deluxe Edition)",
+   "annee": 1982,
+   "genre": "Rock",
+   "rang": 951938,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/051352b56a65f61a396e22bd5ec0687a/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Rock"
+   ]
+  },
+  {
+   "id": 4447233151,
+   "titre": "NO LOVE",
+   "artiste": "RK",
+   "album": "NO LOVE",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 974738,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/b25dc71010f4f5ac0b36a3d128aa04d0/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4314450762,
+   "titre": "J'assume",
+   "artiste": "RnBoi",
+   "album": "J'assume",
+   "annee": 2026,
+   "genre": "R&B",
+   "rang": 999862,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/9241e11f46444199f6627d1e9675df7c/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4285685232,
+   "titre": "Cuenta (feat. Meryl & Shay)",
+   "artiste": "Ronisia",
+   "album": "Cuenta (feat. Meryl & Shay)",
+   "annee": 2026,
+   "genre": "Musique africaine",
+   "rang": 999724,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/c4417a5dda608ec67e1489f51f08071e/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4401853961,
+   "titre": "BANTU MENTALITÉ",
+   "artiste": "SDM",
+   "album": "IN INFINITUM",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 1000000,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/6fbcac43aeb93c95ae60aa652145caeb/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4401854031,
+   "titre": "ÇA CHAUFFE",
+   "artiste": "SDM",
+   "album": "IN INFINITUM",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 999730,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/6fbcac43aeb93c95ae60aa652145caeb/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4379897111,
+   "titre": "Shotta's.",
+   "artiste": "Season 25",
+   "album": "Shotta's.",
+   "annee": 2026,
+   "genre": "R&B",
+   "rang": 973152,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/00c3dfa99e8ddbd978acf0437af2d9f6/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4015341011,
+   "titre": "Dai Dai",
+   "artiste": "Shakira",
+   "album": "Dai Dai",
+   "annee": 2026,
+   "genre": "Dance",
+   "rang": 990618,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/a7f9bae0243c512059298a68d09f45a1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 3818963601,
+   "titre": "Dracula (with JENNIE)",
+   "artiste": "Tame Impala",
+   "album": "Dracula (with JENNIE)",
+   "annee": 2026,
+   "genre": "Alternative",
+   "rang": 982905,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 3602329332,
+   "titre": "Loser",
+   "artiste": "Tame Impala",
+   "album": "Deadbeat",
+   "annee": 2025,
+   "genre": "Alternative",
+   "rang": 973111,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/23b006b2e956536d97612847bbd7a3b7/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4278713452,
+   "titre": "Chaussures Roses",
+   "artiste": "TeddyBear",
+   "album": "Le Plus Beau",
+   "annee": 2026,
+   "genre": "Pop",
+   "rang": 995734,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/02a449ca102112cc7526ac14fc4c7a34/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 3848530521,
+   "titre": "Self Aware",
+   "artiste": "Temper City",
+   "album": "Self Aware",
+   "annee": 2026,
+   "genre": "Alternative",
+   "rang": 981001,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/4e803aeb014d512c960b5cc7ccaa1800/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4304492962,
+   "titre": "Jet Lag",
+   "artiste": "Tiakola",
+   "album": "WpointM",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 993446,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/20e710fb1b502101b9ec74833e66a310/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4059400101,
+   "titre": "Mélo Décalé",
+   "artiste": "Tiakola",
+   "album": "Mélo Décalé",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 998732,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/90f92f4883003958f33ac69decc15deb/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 65723649,
+   "titre": "Another Love",
+   "artiste": "Tom Odell",
+   "album": "Long Way Down (Deluxe)",
+   "annee": 2013,
+   "genre": "Pop",
+   "rang": 992716,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/23d34526dc6ef2073bb854fc91a25112/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 411109542,
+   "titre": "Leave a Light On",
+   "artiste": "Tom Walker",
+   "album": "Leave a Light On",
+   "annee": 2017,
+   "genre": "Alternative",
+   "rang": 880942,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/4d811b25692f173c3aceb9e4ff7d6ada/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 4273247042,
+   "titre": "Fille à Papa",
+   "artiste": "Vacra",
+   "album": "Fille à Papa",
+   "annee": 2026,
+   "genre": "Rap/Hip Hop",
+   "rang": 1000000,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/82913d7ecc1098214160f256ac7bc0a1/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 3313220951,
+   "titre": "Jalouse",
+   "artiste": "Werenoi",
+   "album": "Jalouse",
+   "annee": 2025,
+   "genre": "Rap/Hip Hop",
+   "rang": 986696,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/aceebceb9c6b69bd276417c1e05553b4/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  },
+  {
+   "id": 3558373981,
+   "titre": "melodrama",
+   "artiste": "disiz",
+   "album": "melodrama",
+   "annee": 2025,
+   "genre": "Pop",
+   "rang": 996934,
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/f2d340d41d5612ed3d875e64c300c732/250x250-000000-80-0-0.jpg",
+   "themes": [
+    "Tubes du moment"
+   ]
+  }
+ ]
+}
