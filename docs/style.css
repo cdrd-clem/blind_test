@@ -1,0 +1,233 @@
+:root {
+    --fond: #121318;
+    --carte: #1d1f27;
+    --bordure: #2c2f3a;
+    --texte: #f2f2f5;
+    --discret: #9a9cab;
+    --accent: #ff4f8b;
+    --ok: #3ddc84;
+    --ko: #ff5c5c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+.cache {
+    display: none !important;
+}
+
+.ecran {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+h1 {
+    margin: 8px 0 0;
+    font-size: 2rem;
+}
+
+h2 {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--discret);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.discret,
+.aide {
+    margin: 0;
+    color: var(--discret);
+}
+
+.aide {
+    font-size: 0.9rem;
+}
+
+/* Thèmes */
+.liste-themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.theme {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    color: var(--texte);
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--carte);
+    border: 1px solid transparent;
+    border-radius: 999px;
+}
+
+.theme:has(input:checked) {
+    border-color: var(--accent);
+}
+
+.theme input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.choix-nombre {
+    display: flex;
+    gap: 8px;
+}
+
+.choix-nombre button {
+    flex: 1;
+}
+
+/* Boutons */
+button {
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--texte);
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+button.actif {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+button.principal {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 700;
+}
+
+button.secondaire {
+    background: transparent;
+    color: var(--discret);
+}
+
+button.ecouter {
+    padding: 28px;
+    font-size: 1.4rem;
+    border-radius: 20px;
+}
+
+/* Saisie */
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--discret);
+}
+
+input[type="text"] {
+    font: inherit;
+    font-size: 16px; /* 16px minimum : sinon l'iPhone zoome sur le champ */
+    padding: 14px;
+    color: var(--texte);
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+}
+
+input[type="text"]:focus {
+    outline: 2px solid var(--accent);
+    border-color: transparent;
+}
+
+/* Correction */
+#pochette {
+    align-self: center;
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.resultat {
+    font-size: 1.15rem;
+}
+
+.resultat.ok::before {
+    content: "✓ ";
+    color: var(--ok);
+    font-weight: 700;
+}
+
+.resultat.ko::before {
+    content: "✗ ";
+    color: var(--ko);
+    font-weight: 700;
+}
+
+.bonus {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.score small {
+    display: block;
+    margin-top: 4px;
+    font-size: 1rem;
+    color: var(--discret);
+}
+
+.resultat small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.9rem;
+    color: var(--discret);
+}
+
+/* Bilan */
+.score {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.recap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recap li {
+    padding: 10px 12px;
+    background: var(--carte);
+    border-radius: 10px;
+}
+
+.recap small {
+    display: block;
+    color: var(--discret);
+}
