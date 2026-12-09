@@ -442,3 +442,113 @@ input[type="text"]:focus {
     font-weight: 400;
     color: var(--discret);
 }
+
+/* ---------------------------------------------------------------------------
+   Répétition espacée, écoute progressive et statistiques
+   --------------------------------------------------------------------------- */
+.resume-selection {
+    margin-top: -4px;
+    font-size: 14px;
+    color: var(--discret);
+}
+
+/* Petite étiquette « Nouveau » / « Révision » */
+.pastille {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #e2d5bf;
+    color: var(--encre);
+}
+
+.pastille[data-type="nouveau"] {
+    background: var(--encre);
+    color: var(--creme);
+}
+
+.pastille[data-type="revision"] {
+    background: #f0d3c4;
+    color: var(--accent-texte);
+}
+
+button.petit {
+    min-height: 44px;
+    font-size: 15px;
+    padding: 0 18px;
+    border-radius: 999px;
+}
+
+.points-gagnes {
+    font-family: var(--titres);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--vert);
+}
+
+.aide-revision {
+    font-size: 14px;
+    color: var(--pale);
+}
+
+/* Statistiques */
+.stats-contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tuiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.tuile {
+    padding: 14px 10px;
+    background: var(--creme-clair);
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.tuile-valeur {
+    font-family: var(--titres);
+    font-weight: 800;
+    font-size: 28px;
+}
+
+.tuile-libelle {
+    font-size: 13px;
+    color: var(--discret);
+}
+
+.ligne-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ligne-stat-haut {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.ligne-stat-haut .discret {
+    font-size: 14px;
+    font-weight: 400;
+    text-align: right;
+}
+
+.point-faible {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f0d3c4;
+    color: var(--accent-texte);
+    font-weight: 700;
+    font-size: 15px;
+}

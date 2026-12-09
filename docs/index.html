@@ -20,7 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <!-- Change le numéro (?v=…) à chaque modification de style.css ou app.js -->
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
     <main>
@@ -31,10 +32,12 @@
                 <h1>Blind test</h1>
             </div>
             <p id="resume-catalogue" class="discret">Chargement du catalogue…</p>
+            <button id="btn-stats" class="secondaire">Mes statistiques</button>
 
             <h2>Thèmes</h2>
             <p class="aide">Aucun thème coché = tous les morceaux.</p>
             <div id="liste-themes" class="liste-themes"></div>
+            <p id="resume-selection" class="resume-selection"></p>
 
             <h2>Nombre de morceaux</h2>
             <div id="choix-nombre" class="choix-nombre">
@@ -50,9 +53,10 @@
         <section id="ecran-question" class="ecran cache">
             <div class="ligne-progression">
                 <p id="progression" class="numero"></p>
-                <p id="compteur-artistes" class="discret"></p>
+                <p id="compteur-points" class="discret"></p>
             </div>
             <div class="barre"><div id="barre-remplie" class="barre-remplie"></div></div>
+            <p id="type-morceau" class="pastille"></p>
 
             <div class="zone-ecoute">
                 <button id="btn-ecouter" class="vinyle" aria-label="Écouter l'extrait" disabled>
@@ -63,6 +67,7 @@
                     </span>
                 </button>
                 <p id="etat-ecoute" class="discret">Chargement de l'extrait…</p>
+                <button id="btn-plus" class="secondaire petit cache"></button>
             </div>
 
             <!-- Étape 1 : l'artiste (obligatoire) -->
@@ -85,7 +90,10 @@
 
         <!-- Écran 3 : correction et fiche du morceau -->
         <section id="ecran-reponse" class="ecran cache">
-            <p id="progression-reponse" class="numero"></p>
+            <div class="ligne-progression">
+                <p id="progression-reponse" class="numero"></p>
+                <p id="points-gagnes" class="points-gagnes"></p>
+            </div>
             <div class="pochette-sur-disque">
                 <span class="disque-fond" aria-hidden="true"></span>
                 <img id="pochette" alt="Pochette de l'album">
@@ -93,6 +101,7 @@
             <div id="resultat-artiste" class="resultat"></div>
             <div id="resultat-titre" class="resultat"></div>
             <p id="details" class="discret"></p>
+            <p id="prochaine-revision" class="aide-revision"></p>
             <button id="btn-suivant" class="principal pousse-en-bas">Morceau suivant</button>
         </section>
 
@@ -103,9 +112,16 @@
             <ul id="recap" class="recap"></ul>
             <button id="btn-rejouer" class="principal pousse-en-bas">Nouvelle partie</button>
         </section>
+
+        <!-- Écran 5 : statistiques -->
+        <section id="ecran-stats" class="ecran cache">
+            <h1>Statistiques</h1>
+            <div id="stats-contenu" class="stats-contenu"></div>
+            <button id="btn-retour-stats" class="principal pousse-en-bas">Retour</button>
+        </section>
     </main>
 
     <audio id="lecteur" preload="auto"></audio>
-    <script src="app.js"></script>
+    <script src="app.js?v=3"></script>
 </body>
 </html>
