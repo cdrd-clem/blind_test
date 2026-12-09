@@ -25,6 +25,7 @@ const etat = {
     partie: [],          // morceaux tirés : { morceau, type: "nouveau" | "revision" | "avance" }
     index: 0,
     resultats: [],       // { morceau, okArtiste, okTitre, points }
+    modeTitre: false,    // thème libre sur un artiste : on cherche le titre, pas l'artiste
     points: 0,
     etape: "artiste",    // "artiste" puis, si trouvé, "titre" (bonus)
     repArtiste: "",
@@ -220,21 +221,24 @@ $("choix-nombre").addEventListener("click", (evenement) => {
     });
 });
 
-$("btn-commencer").addEventListener("click", () => {
-    etat.partie = preparerPartie(morceauxSelectionnes(), etat.nombre);
+function demarrerPartie(morceaux, modeTitre = false) {
+    etat.modeTitre = modeTitre;
+    etat.partie = preparerPartie(morceaux, etat.nombre);
     etat.index = 0;
     etat.resultats = [];
     etat.points = 0;
     poserQuestion();
-});
+}
+
+$("btn-commencer").addEventListener("click", () => demarrerPartie(morceauxSelectionnes()));
 
 // ===========================================================================
-// Récupération de l'extrait chez Deezer (JSONP)
+// Appels à Deezer (JSONP)
 // Chaque demande a son propre nom de fonction, pour ne jamais les mélanger.
 // ===========================================================================
 let compteurDemandes = 0;
 
-function demanderExtrait(idMorceau) {
+function appelDeezer(chemin, parametres = {}) {
     return new Promise((resoudre, rejeter) => {
         const nomFonction = "reponseDeezer" + ++compteurDemandes;
         const script = document.createElement("script");
@@ -250,10 +254,10 @@ function demanderExtrait(idMorceau) {
             rejeter(new Error("Deezer ne répond pas"));
         }, 10000);
 
-        window[nomFonction] = (morceau) => {
+        window[nomFonction] = (donnees) => {
             nettoyer();
-            if (morceau && morceau.preview) resoudre(morceau.preview);
-            else rejeter(new Error("Pas d'extrait pour ce morceau"));
+            if (donnees && donnees.error) rejeter(new Error(donnees.error.message || "Erreur Deezer"));
+            else resoudre(donnees);
         };
 
         script.onerror = () => {
@@ -261,10 +265,108 @@ function demanderExtrait(idMorceau) {
             rejeter(new Error("Erreur réseau"));
         };
 
-        script.src = `https://api.deezer.com/track/${idMorceau}?output=jsonp&callback=${nomFonction}`;
+        const requete = new URLSearchParams({ ...parametres, output: "jsonp", callback: nomFonction });
+        script.src = `https://api.deezer.com${chemin}?${requete}`;
         document.body.appendChild(script);
     });
 }
+
+async function demanderExtrait(idMorceau) {
+    const morceau = await appelDeezer(`/track/${idMorceau}`);
+    if (!morceau.preview) throw new Error("Pas d'extrait pour ce morceau");
+    return morceau.preview;
+}
+
+// ===========================================================================
+// Thème libre : recherche en direct sur Deezer
+// ===========================================================================
+function estPlaylistDeezer(playlist) {
+    const createur = (playlist.user && playlist.user.name || "").toLowerCase();
+    return createur.includes("deezer") || createur.includes("editor");
+}
+
+function ajouterResultat(liste, titre, detail, action) {
+    const ligne = creer("li");
+    const bouton = creer("button", "resultat-libre");
+    bouton.append(creer("span", "resultat-libre-titre", titre), creer("span", "resultat-libre-detail", detail));
+    bouton.addEventListener("click", action);
+    ligne.append(bouton);
+    liste.append(ligne);
+}
+
+async function chercherThemeLibre() {
+    const texte = $("saisie-libre").value.trim();
+    if (!texte) return;
+    const liste = $("resultats-libres");
+    const etatRecherche = $("etat-recherche");
+    liste.replaceChildren();
+    etatRecherche.textContent = "Recherche sur Deezer…";
+    etatRecherche.classList.remove("cache");
+    $("saisie-libre").blur();
+
+    try {
+        const [artistes, playlists] = await Promise.all([
+            appelDeezer("/search/artist", { q: texte, limit: 3 }),
+            appelDeezer("/search/playlist", { q: texte, limit: 25 }),
+        ]);
+
+        // Jusqu'à 2 artistes, puis 4 playlists (celles de Deezer d'abord)
+        for (const artiste of (artistes.data || []).slice(0, 2)) {
+            ajouterResultat(liste, artiste.name, "Artiste · ses titres les plus écoutés",
+                () => lancerThemeLibre(artiste.name, `/artist/${artiste.id}/top`, { limit: 50 }, true));
+        }
+        const choix = (playlists.data || [])
+            .filter((p) => p.nb_tracks >= 10)
+            .sort((a, b) => estPlaylistDeezer(b) - estPlaylistDeezer(a))
+            .slice(0, 4);
+        for (const playlist of choix) {
+            const createur = estPlaylistDeezer(playlist) ? "Deezer" : (playlist.user && playlist.user.name) || "?";
+            ajouterResultat(liste, playlist.title, `Playlist · ${playlist.nb_tracks} titres · ${createur}`,
+                () => lancerThemeLibre(playlist.title, `/playlist/${playlist.id}/tracks`, { limit: 200 }));
+        }
+
+        etatRecherche.textContent = liste.children.length
+            ? "Choisis ce sur quoi tu veux être interrogé :"
+            : "Rien trouvé sur Deezer. Essaie avec d'autres mots.";
+    } catch (erreur) {
+        etatRecherche.textContent = "Deezer ne répond pas. Vérifie ta connexion et réessaie.";
+    }
+}
+
+// modeTitre : pour un artiste, deviner l'artiste n'aurait pas de sens, on cherche le titre
+async function lancerThemeLibre(nom, chemin, parametres, modeTitre = false) {
+    const etatRecherche = $("etat-recherche");
+    etatRecherche.textContent = `Chargement de « ${nom} »…`;
+    try {
+        const reponse = await appelDeezer(chemin, parametres);
+        const morceaux = (reponse.data || [])
+            .filter((m) => m.preview && m.readable !== false)
+            .map((m) => ({
+                id: m.id,
+                titre: m.title,
+                artiste: m.artist.name,
+                album: m.album && m.album.title,
+                annee: null,
+                genre: null,
+                rang: m.rank,
+                pochette: m.album && m.album.cover_medium,
+                themes: [nom],
+            }));
+        if (!morceaux.length) {
+            etatRecherche.textContent = `Aucun extrait disponible pour « ${nom} ».`;
+            return;
+        }
+        etatRecherche.textContent = `« ${nom} » : ${pluriel(morceaux.length, "morceau", "morceaux")}.`;
+        demarrerPartie(morceaux, modeTitre);
+    } catch (erreur) {
+        etatRecherche.textContent = "Deezer ne répond pas. Vérifie ta connexion et réessaie.";
+    }
+}
+
+$("btn-chercher").addEventListener("click", chercherThemeLibre);
+$("saisie-libre").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") chercherThemeLibre();
+});
 
 // ===========================================================================
 // Écran question
@@ -289,14 +391,16 @@ function poserQuestion() {
     pastille.textContent = LIBELLES_TYPE[type];
     pastille.dataset.type = type;
 
-    // On repart de l'étape 1 : l'artiste
-    etat.etape = "artiste";
+    // On repart de l'étape 1 : l'artiste (ou directement le titre en mode titre)
+    etat.etape = etat.modeTitre ? "titre" : "artiste";
     etat.repArtiste = "";
     $("saisie-artiste").value = "";
     $("saisie-titre").value = "";
-    $("bloc-artiste").classList.remove("cache");
+    $("bloc-artiste").classList.toggle("cache", etat.modeTitre);
     $("artiste-trouve").classList.add("cache");
-    $("bloc-titre").classList.add("cache");
+    $("bloc-titre").classList.toggle("cache", !etat.modeTitre);
+    $("libelle-titre").textContent = etat.modeTitre ? "Titre" : "Bonus : tu as aussi le titre ?";
+    $("libelle-titre").classList.toggle("bonus", !etat.modeTitre);
     $("btn-passer").textContent = "Je ne sais pas";
 
     // Écoute progressive : premier palier, départ au hasard
@@ -436,11 +540,15 @@ function valider() {
     }
 
     const repTitre = $("saisie-titre").value;
-    terminerMorceau(etat.repArtiste, true, repTitre, estCorrect(repTitre, morceau.titre));
+    const okTitre = estCorrect(repTitre, morceau.titre);
+    // En mode titre, c'est le titre qui compte comme « trouvé »
+    if (etat.modeTitre) terminerMorceau("", okTitre, repTitre, okTitre);
+    else terminerMorceau(etat.repArtiste, true, repTitre, okTitre);
 }
 
 function passer() {
-    if (etat.etape === "artiste") terminerMorceau("", false, "", null);
+    if (etat.modeTitre) terminerMorceau("", false, "", false);
+    else if (etat.etape === "artiste") terminerMorceau("", false, "", null);
     else terminerMorceau(etat.repArtiste, true, "", false);
 }
 
@@ -518,9 +626,8 @@ function afficherResultat(element, libelle, valeur, reponse, ok, grande) {
 // okTitre : true / false si le bonus a été tenté, null si l'artiste n'a pas été trouvé
 function terminerMorceau(repArtiste, okArtiste, repTitre, okTitre) {
     const { morceau } = etat.partie[etat.index];
-    const points = okArtiste
-        ? POINTS_PAR_PALIER[etat.palier] + (okTitre === true ? POINTS_BONUS_TITRE : 0)
-        : 0;
+    const bonus = okTitre === true && !etat.modeTitre ? POINTS_BONUS_TITRE : 0;
+    const points = okArtiste ? POINTS_PAR_PALIER[etat.palier] + bonus : 0;
     etat.points += points;
     etat.resultats.push({ morceau, okArtiste, okTitre: okTitre === true, points });
 
@@ -541,8 +648,13 @@ function terminerMorceau(repArtiste, okArtiste, repTitre, okTitre) {
 
     afficherNumero($("progression-reponse"));
     $("points-gagnes").textContent = points ? `+${pluriel(points, "point")}` : "";
-    afficherResultat($("resultat-artiste"), okArtiste ? "Artiste trouvé" : "Artiste", morceau.artiste, repArtiste, okArtiste, true);
-    afficherResultat($("resultat-titre"), okTitre === null ? "Titre" : "Bonus titre", morceau.titre, repTitre, okTitre, false);
+    if (etat.modeTitre) {
+        afficherResultat($("resultat-artiste"), okTitre ? "Titre trouvé" : "Titre", morceau.titre, repTitre, okTitre, true);
+        afficherResultat($("resultat-titre"), "Artiste", morceau.artiste, "", null, false);
+    } else {
+        afficherResultat($("resultat-artiste"), okArtiste ? "Artiste trouvé" : "Artiste", morceau.artiste, repArtiste, okArtiste, true);
+        afficherResultat($("resultat-titre"), okTitre === null ? "Titre" : "Bonus titre", morceau.titre, repTitre, okTitre, false);
+    }
 
     const pochette = $("pochette");
     pochette.classList.toggle("cache", !morceau.pochette);
@@ -580,7 +692,9 @@ function afficherFin() {
     if (total) {
         score.textContent = pluriel(etat.points, "point");
         const detail = document.createElement("small");
-        detail.textContent = `${artistes} / ${total} artistes · ${pluriel(titres, "titre")} en bonus`;
+        detail.textContent = etat.modeTitre
+            ? `${artistes} / ${total} titres trouvés`
+            : `${artistes} / ${total} artistes · ${pluriel(titres, "titre")} en bonus`;
         score.append(detail);
     } else {
         score.textContent = "Aucun morceau n'a pu être joué.";
@@ -592,9 +706,10 @@ function afficherFin() {
         const ligne = document.createElement("li");
         ligne.textContent = `${morceau.artiste} – ${morceau.titre}`;
         const detail = document.createElement("small");
+        const quoi = etat.modeTitre ? "Titre" : "Artiste";
         detail.textContent = okArtiste
-            ? `Artiste ✓${okTitre ? " · Bonus titre ✓" : ""} · +${pluriel(points, "pt")}`
-            : "Artiste ✗";
+            ? `${quoi} ✓${okTitre && !etat.modeTitre ? " · Bonus titre ✓" : ""} · +${pluriel(points, "pt")}`
+            : `${quoi} ✗`;
         ligne.append(detail);
         recap.append(ligne);
     }

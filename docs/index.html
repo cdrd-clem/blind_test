@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Change le numéro (?v=…) à chaque modification de style.css ou app.js -->
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <main>
@@ -45,6 +45,17 @@
                 <button data-nombre="10" class="actif">10</button>
                 <button data-nombre="20">20</button>
             </div>
+
+            <h2>Ou un thème libre</h2>
+            <p class="aide">Un artiste, un style, une époque… cherché en direct sur Deezer.</p>
+            <div class="recherche-libre">
+                <input id="saisie-libre" type="search" placeholder="Queen, comédies musicales…" autocomplete="off"
+                       autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
+                       aria-label="Thème libre">
+                <button id="btn-chercher">Chercher</button>
+            </div>
+            <p id="etat-recherche" class="aide cache"></p>
+            <ul id="resultats-libres" class="resultats-libres"></ul>
 
             <button id="btn-commencer" class="principal pousse-en-bas" disabled>Lancer la partie</button>
         </section>
@@ -79,7 +90,7 @@
 
             <!-- Étape 2 : le titre (bonus), seulement si l'artiste est trouvé -->
             <label id="bloc-titre" class="champ cache">
-                <span class="bonus">Bonus : tu as aussi le titre ?</span>
+                <span id="libelle-titre" class="bonus">Bonus : tu as aussi le titre ?</span>
                 <input id="saisie-titre" type="text" placeholder="Quel titre ?" autocomplete="off"
                        autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
             </label>
@@ -122,6 +133,6 @@
     </main>
 
     <audio id="lecteur" preload="auto"></audio>
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=4"></script>
 </body>
 </html>
