@@ -3,10 +3,12 @@
 // ===========================================================================
 // Réglages
 // ===========================================================================
-const PALIERS = [2, 5, 10, null];          // durées d'écoute en secondes (null = tout l'extrait)
-const POINTS_PAR_PALIER = [4, 3, 2, 1];    // points si l'artiste est trouvé à ce palier
+// Une seule écoute de 20 s. Pour revenir à une écoute progressive, mets plusieurs durées,
+// par exemple [2, 5, 10, null] (null = tout l'extrait) avec les points [4, 3, 2, 1].
+const PALIERS = [20];                      // durée d'écoute en secondes
+const POINTS_PAR_PALIER = [2];             // points si l'artiste (ou le titre en mode titre) est trouvé
 const POINTS_BONUS_TITRE = 1;
-const DEPART_MAX = 12;                     // l'écoute démarre au hasard entre 0 et 12 s
+const DEPART_MAX = 10;                     // l'écoute démarre au hasard entre 0 et 10 s (extrait de 30 s)
 const INTERVALLES_JOURS = [0, 1, 3, 7, 14, 30, 60, 120]; // répétition espacée, par « boîte »
 const BOITE_MAITRISE = 4;                  // à partir de 14 jours d'intervalle : morceau maîtrisé
 const PART_REVISIONS = 0.6;                // au plus 60 % de révisions par partie
