@@ -2,7 +2,8 @@
 Construit le catalogue de morceaux pour l'appli de blind test.
 
 Commandes (à lancer depuis le dossier du projet) :
-    python outils/construire_catalogue.py chercher "années 80"   -> trouve des playlists Deezer et leur numéro
+    python outils/construire_catalogue.py chercher "années 80"   -> trouve des playlists créées par Deezer et leur numéro
+    python outils/construire_catalogue.py chercher "années 80" --tous  -> idem, avec aussi les playlists des utilisateurs
     python outils/construire_catalogue.py importer               -> importe toutes les SOURCES dans la base
     python outils/construire_catalogue.py stats                  -> nombre de morceaux par thème
     python outils/construire_catalogue.py exporter               -> écrit docs/catalogue.json pour le téléphone
@@ -36,11 +37,69 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 SOURCES = [
     {"type": "classement", "limite": 50, "themes": ["Tubes du moment"]},
-    {"type": "artiste", "nom": "Queen", "limite": 15, "themes": ["Rock"]},
-    {"type": "artiste", "nom": "Daft Punk", "limite": 15, "themes": ["Électro"]},
-    {"type": "artiste", "nom": "Michel Sardou", "limite": 15, "themes": ["Variété française"]},
-    # Exemple de playlist (remplace le numéro par un vrai, puis enlève le # au début) :
-    # {"type": "playlist", "id": 1234567, "themes": ["Années 80"]},
+    {"type": "playlist", "id": 1306931615, "themes": ["Rock"]},
+    {"type": "playlist", "id": 752286631, "themes": ["Rock"]},
+    {"type": "playlist", "id": 788022051, "themes": ["Rock"]},
+    {"type": "playlist", "id": 878989033, "themes": ["Années 90"]},
+    {"type": "playlist", "id": 4135981802, "themes": ["Années 90"]},
+    {"type": "playlist", "id": 1560256341, "themes": ["Années 2000"]},
+    {"type": "playlist", "id": 1977689462, "themes": ["Années 2000"]},
+    {"type": "playlist", "id": 867825522, "themes": ["Années 80"]},
+    {"type": "playlist", "id": 8877326262, "themes": ["Années 70"]},
+    {"type": "playlist", "id": 1470022445, "themes": ["Années 70"]},
+    {"type": "playlist", "id": 908622995, "themes": ["Années 60"]},
+    {"type": "playlist", "id": 1743878062, "themes": ["Années 80"]},
+    {"type": "playlist", "id": 788022051, "themes": ["Variété française"]},
+    {"type": "playlist", "id": 15812400521, "themes": ["Variété française"]},
+    {"type": "playlist", "id": 14531569663, "themes": ["Variété française"]},
+    {"type": "playlist", "id": 1996494362, "themes": ["Rap"]},
+    {"type": "playlist", "id": 1724212365, "themes": ["Rap"]},
+    {"type": "playlist", "id": 2228601362, "themes": ["Pop"]},
+    {"type": "playlist", "id": 8326097522, "themes": ["Pop"]},
+    {"type": "playlist", "id": 1282483245, "themes": ["Pop"]},
+    {"type": "playlist", "id": 1479458365, "themes": ["Pop"]},
+    {"type": "playlist", "id": 8512471762 , "themes": ["Pop"]},
+    {"type": "playlist", "id": 2015058202, "themes": ["Disco"]},
+    {"type": "playlist", "id": 12566903723, "themes": ["Disco"]},
+    {"type": "playlist", "id": 10153594502, "themes": ["Electro"]},
+    {"type": "playlist", "id": 1902101402, "themes": ["Electro"]},
+        # Variété française
+    {"type": "artiste", "nom": "Johnny Hallyday", "limite": 10, "themes": ["Variété française"]},
+    {"type": "artiste", "nom": "Jean-Jacques Goldman", "limite": 10, "themes": ["Variété française"]},
+    {"type": "artiste", "nom": "France Gall", "limite": 10, "themes": ["Variété française"]},
+    {"type": "artiste", "nom": "Claude François", "limite": 10, "themes": ["Variété française"]},
+    {"type": "artiste", "nom": "Joe Dassin", "limite": 10, "themes": ["Variété française"]},
+    {"type": "artiste", "nom": "Mylène Farmer", "limite": 10, "themes": ["Variété française"]},
+    {"type": "artiste", "nom": "Indochine", "limite": 10, "themes": ["Rock français"]},
+    {"type": "artiste", "nom": "Téléphone", "limite": 10, "themes": ["Rock français"]},
+    # Rap français
+    {"type": "artiste", "nom": "IAM", "limite": 10, "themes": ["Rap français"]},
+    {"type": "artiste", "nom": "MC Solaar", "limite": 10, "themes": ["Rap français"]},
+    {"type": "artiste", "nom": "Suprême NTM", "limite": 10, "themes": ["Rap français"]},
+    {"type": "artiste", "nom": "Orelsan", "limite": 10, "themes": ["Rap français"]},
+    {"type": "artiste", "nom": "Booba", "limite": 10, "themes": ["Rap français"]},
+    # Pop internationale
+    {"type": "artiste", "nom": "Michael Jackson", "limite": 10, "themes": ["Pop internationale"]},
+    {"type": "artiste", "nom": "Madonna", "limite": 10, "themes": ["Pop internationale"]},
+    {"type": "artiste", "nom": "ABBA", "limite": 10, "themes": ["Pop internationale"]},
+    {"type": "artiste", "nom": "Britney Spears", "limite": 10, "themes": ["Pop internationale"]},
+    {"type": "artiste", "nom": "Rihanna", "limite": 10, "themes": ["Pop internationale"]},
+    # Rock
+    {"type": "artiste", "nom": "AC/DC", "limite": 10, "themes": ["Rock"]},
+    {"type": "artiste", "nom": "The Beatles", "limite": 10, "themes": ["Rock"]},
+    {"type": "artiste", "nom": "Nirvana", "limite": 10, "themes": ["Rock"]},
+    {"type": "artiste", "nom": "The Rolling Stones", "limite": 10, "themes": ["Rock"]},
+    {"type": "artiste", "nom": "Oasis", "limite": 10, "themes": ["Rock"]},
+    # Disco / funk
+    {"type": "artiste", "nom": "Bee Gees", "limite": 10, "themes": ["Disco et funk"]},
+    {"type": "artiste", "nom": "Earth, Wind & Fire", "limite": 10, "themes": ["Disco et funk"]},
+    {"type": "artiste", "nom": "Kool & The Gang", "limite": 10, "themes": ["Disco et funk"]},
+    {"type": "artiste", "nom": "Boney M.", "limite": 10, "themes": ["Disco et funk"]},
+    # Électro
+    {"type": "artiste", "nom": "David Guetta", "limite": 10, "themes": ["Électro"]},
+    {"type": "artiste", "nom": "Bob Sinclar", "limite": 10, "themes": ["Électro"]},
+    {"type": "artiste", "nom": "Avicii", "limite": 10, "themes": ["Électro"]},
+
 ]
 
 DOSSIER_OUTILS = Path(__file__).resolve().parent
@@ -207,13 +266,22 @@ def lier_au_theme(base, morceau_id, nom_theme):
 # ---------------------------------------------------------------------------
 # Commandes
 # ---------------------------------------------------------------------------
-def commande_chercher(texte):
-    resultats = appeler_api("/search/playlist", {"q": texte}).get("data", [])
+def est_playlist_deezer(playlist):
+    """Les playlists éditoriales sont créées par des comptes Deezer (ex. "Deezer Pop Editor")."""
+    createur = playlist.get("user", {}).get("name", "").lower()
+    return "deezer" in createur or "editor" in createur
+
+
+def commande_chercher(texte, tous=False):
+    # On lit plusieurs pages de résultats, pour en garder assez après le filtre
+    resultats = lire_toutes_les_pages("/search/playlist", {"q": texte}, limite=150)
+    if not tous:
+        resultats = [p for p in resultats if est_playlist_deezer(p)]
     if not resultats:
-        print("Aucune playlist trouvée.")
+        print("Aucune playlist Deezer trouvée. Essaie un autre mot-clé, ou ajoute --tous à la fin.")
         return
     print(f"{'Numéro':>12}  {'Titres':>6}  Playlist (créateur)")
-    for p in resultats[:20]:
+    for p in resultats[:25]:
         createur = p.get("user", {}).get("name", "?")
         print(f"{p['id']:>12}  {p.get('nb_tracks', '?'):>6}  {p['title']} ({createur})")
     print("\nCopie le numéro qui t'intéresse dans SOURCES, avec le type \"playlist\".")
@@ -290,7 +358,8 @@ def main():
         return
     commande = sys.argv[1]
     if commande == "chercher" and len(sys.argv) >= 3:
-        commande_chercher(" ".join(sys.argv[2:]))
+        mots = [m for m in sys.argv[2:] if m != "--tous"]
+        commande_chercher(" ".join(mots), tous="--tous" in sys.argv)
     elif commande == "importer":
         commande_importer()
     elif commande == "stats":
