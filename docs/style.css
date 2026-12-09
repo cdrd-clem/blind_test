@@ -1,12 +1,18 @@
+/* Direction « Vinyle rétro » */
 :root {
-    --fond: #121318;
-    --carte: #1d1f27;
-    --bordure: #2c2f3a;
-    --texte: #f2f2f5;
-    --discret: #9a9cab;
-    --accent: #ff4f8b;
-    --ok: #3ddc84;
-    --ko: #ff5c5c;
+    --creme: #f4ead8;
+    --creme-clair: #fbf5ea;
+    --bordure: #d8cab2;
+    --bordure-forte: #bfae94;
+    --encre: #1f1a17;
+    --sillon: #2e2621;
+    --discret: #5c5046;
+    --pale: #8a7d70;
+    --accent: #c64a22;
+    --accent-texte: #b8441f;
+    --vert: #2f6b3a;
+    --titres: "Fraunces", Georgia, serif;
+    --texte: "DM Sans", system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -15,52 +21,92 @@
 
 body {
     margin: 0;
-    background: var(--fond);
-    color: var(--texte);
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--creme);
+    color: var(--encre);
+    font-family: var(--texte);
+    -webkit-tap-highlight-color: transparent;
 }
 
 main {
     max-width: 480px;
     margin: 0 auto;
-    padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    padding: calc(20px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
 }
 
 .cache {
     display: none !important;
 }
 
+/* Chaque écran occupe au moins toute la hauteur : le bouton principal reste en bas */
 .ecran {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
+    min-height: calc(100svh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+.pousse-en-bas {
+    margin-top: auto;
 }
 
 h1 {
-    margin: 8px 0 0;
-    font-size: 2rem;
+    margin: 0;
+    font-family: var(--titres);
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
 }
 
 h2 {
-    margin: 12px 0 0;
-    font-size: 0.9rem;
+    margin: 10px 0 0;
+    font-family: var(--titres);
     font-weight: 600;
-    color: var(--discret);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 20px;
 }
 
-.discret,
-.aide {
+p {
     margin: 0;
+}
+
+.discret {
     color: var(--discret);
+    font-size: 15px;
 }
 
 .aide {
-    font-size: 0.9rem;
+    margin-top: -8px;
+    color: var(--pale);
+    font-size: 14px;
 }
 
-/* Thèmes */
+/* En-tête avec le petit vinyle */
+.entete {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.mini-vinyle {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, var(--encre) 0 2px, var(--sillon) 2px 4px);
+}
+
+.mini-vinyle span {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Thèmes : des pastilles, foncées quand elles sont cochées */
 .liste-themes {
     display: flex;
     flex-wrap: wrap;
@@ -68,46 +114,50 @@ h2 {
 }
 
 .theme {
+    position: relative;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    color: var(--texte);
-    gap: 8px;
-    padding: 10px 14px;
-    background: var(--carte);
-    border: 1px solid transparent;
+    padding: 11px 16px;
+    font-size: 15px;
+    border: 1.5px solid var(--bordure-forte);
     border-radius: 999px;
-}
-
-.theme:has(input:checked) {
-    border-color: var(--accent);
+    cursor: pointer;
 }
 
 .theme input {
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    accent-color: var(--accent);
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.theme:has(input:checked) {
+    background: var(--encre);
+    border-color: var(--encre);
+    color: var(--creme);
+    font-weight: 500;
+}
+
+.theme:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .choix-nombre {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-}
-
-.choix-nombre button {
-    flex: 1;
 }
 
 /* Boutons */
 button {
     font: inherit;
-    font-size: 1.05rem;
-    color: var(--texte);
-    background: var(--carte);
-    border: 1px solid var(--bordure);
-    border-radius: 12px;
-    padding: 14px;
+    font-size: 17px;
+    color: var(--encre);
+    background: var(--creme-clair);
+    border: 1.5px solid var(--bordure);
+    border-radius: 14px;
+    min-height: 52px;
+    padding: 0 16px;
     cursor: pointer;
 }
 
@@ -116,100 +166,257 @@ button:disabled {
 }
 
 button.actif {
-    border-color: var(--accent);
-    color: var(--accent);
+    border: 2px solid var(--accent);
+    font-weight: 700;
 }
 
 button.principal {
+    min-height: 58px;
+    border: none;
+    border-radius: 16px;
     background: var(--accent);
-    border-color: var(--accent);
     color: #fff;
+    font-size: 18px;
     font-weight: 700;
 }
 
 button.secondaire {
+    min-height: 50px;
     background: transparent;
+    border-color: var(--bordure-forte);
     color: var(--discret);
+    font-size: 16px;
 }
 
-button.ecouter {
-    padding: 28px;
-    font-size: 1.4rem;
-    border-radius: 20px;
+/* Écran question */
+.ligne-progression {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 8px;
 }
 
-/* Saisie */
-label {
+.numero {
+    font-family: var(--titres);
+    font-weight: 600;
+    font-size: 22px;
+}
+
+.numero span {
+    color: var(--pale);
+}
+
+.barre {
+    height: 6px;
+    border-radius: 3px;
+    background: #e2d5bf;
+    overflow: hidden;
+}
+
+.barre-remplie {
+    width: 0;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+
+.zone-ecoute {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    color: var(--discret);
+    align-items: center;
+    gap: 14px;
+    padding: 18px 0 6px;
 }
 
-input[type="text"] {
-    font: inherit;
-    font-size: 16px; /* 16px minimum : sinon l'iPhone zoome sur le champ */
-    padding: 14px;
-    color: var(--texte);
-    background: var(--carte);
-    border: 1px solid var(--bordure);
-    border-radius: 12px;
+/* Le bouton d'écoute est un disque vinyle */
+.vinyle {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 14px 30px rgba(31, 26, 23, 0.28);
 }
 
-input[type="text"]:focus {
-    outline: 2px solid var(--accent);
-    border-color: transparent;
+.vinyle:disabled {
+    opacity: 1;
 }
 
-/* Correction */
-#pochette {
-    align-self: center;
-    width: 100%;
-    max-width: 280px;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 16px;
+.vinyle:disabled .etiquette {
+    opacity: 0.55;
 }
 
-.resultat {
-    font-size: 1.15rem;
+.sillons {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    /* Un reflet par-dessus les sillons, pour voir le disque tourner */
+    background:
+        conic-gradient(from 20deg, transparent 0 40deg, rgba(255, 255, 255, 0.10) 60deg, transparent 80deg 200deg, rgba(255, 255, 255, 0.07) 220deg, transparent 240deg),
+        repeating-radial-gradient(circle, var(--encre) 0 2px, var(--sillon) 2px 5px);
 }
 
-.resultat.ok::before {
-    content: "✓ ";
-    color: var(--ok);
-    font-weight: 700;
+.vinyle.tourne .sillons {
+    animation: tourner 1.8s linear infinite;
 }
 
-.resultat.ko::before {
-    content: "✗ ";
-    color: var(--ko);
-    font-weight: 700;
+@keyframes tourner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.etiquette {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.etiquette svg {
+    width: 38px;
+    height: 38px;
+    fill: #fff;
+}
+
+/* Champs de saisie */
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--titres);
+    font-weight: 600;
+    font-size: 18px;
 }
 
 .bonus {
-    color: var(--accent);
-    font-weight: 600;
+    color: var(--accent-texte);
+}
+
+input[type="text"] {
+    font-family: var(--texte);
+    font-size: 17px; /* 16px minimum : sinon l'iPhone zoome sur le champ */
+    font-weight: 400;
+    height: 54px;
+    padding: 0 16px;
+    color: var(--encre);
+    background: var(--creme-clair);
+    border: 2px solid var(--encre);
+    border-radius: 14px;
+}
+
+input[type="text"]::placeholder {
+    color: var(--pale);
+}
+
+input[type="text"]:focus {
+    outline: 3px solid rgba(198, 74, 34, 0.35);
+    outline-offset: 1px;
+}
+
+/* Correction : la pochette posée sur le disque */
+.pochette-sur-disque {
+    position: relative;
+    align-self: center;
+    width: 290px;
+    height: 240px;
+}
+
+.disque-fond {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, var(--creme) 0 5px, var(--accent) 6px 34px, transparent 35px),
+        repeating-radial-gradient(circle, var(--encre) 0 2px, var(--sillon) 2px 5px);
+}
+
+#pochette {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #d9c9ae;
+    box-shadow: 0 10px 24px rgba(31, 26, 23, 0.25);
+}
+
+.resultat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resultat .libelle {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.resultat.ok .libelle {
+    color: var(--vert);
+}
+
+.resultat.ko .libelle {
+    color: var(--accent-texte);
+}
+
+.resultat .libelle::before {
+    font-weight: 700;
+}
+
+.resultat.ok .libelle::before {
+    content: "✓ ";
+}
+
+.resultat.ko .libelle::before {
+    content: "✗ ";
+}
+
+.resultat .valeur {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.resultat .valeur.grande {
+    font-family: var(--titres);
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1.1;
+}
+
+.resultat small {
+    color: var(--discret);
+    font-size: 14px;
+}
+
+/* Bilan */
+.score {
+    font-family: var(--titres);
+    font-weight: 800;
+    font-size: 30px;
 }
 
 .score small {
     display: block;
     margin-top: 4px;
-    font-size: 1rem;
+    font-family: var(--texte);
+    font-weight: 400;
+    font-size: 16px;
     color: var(--discret);
-}
-
-.resultat small {
-    display: block;
-    margin-top: 2px;
-    font-size: 0.9rem;
-    color: var(--discret);
-}
-
-/* Bilan */
-.score {
-    margin: 0;
-    font-size: 1.3rem;
 }
 
 .recap {
@@ -222,12 +429,16 @@ input[type="text"]:focus {
 }
 
 .recap li {
-    padding: 10px 12px;
-    background: var(--carte);
-    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--creme-clair);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    font-weight: 500;
 }
 
 .recap small {
     display: block;
+    margin-top: 2px;
+    font-weight: 400;
     color: var(--discret);
 }

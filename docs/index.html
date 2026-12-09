@@ -4,13 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Blind test training</title>
+
+    <!-- Installation sur l'écran d'accueil -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="icones/favicon-32.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Blind test">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#f4ead8">
+
+    <!-- Polices : Fraunces (titres) et DM Sans (texte) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <main>
         <!-- Écran 1 : choix des thèmes et du nombre de morceaux -->
         <section id="ecran-accueil" class="ecran">
-            <h1>Blind test</h1>
+            <div class="entete">
+                <span class="mini-vinyle" aria-hidden="true"><span></span></span>
+                <h1>Blind test</h1>
+            </div>
             <p id="resume-catalogue" class="discret">Chargement du catalogue…</p>
 
             <h2>Thèmes</h2>
@@ -24,40 +43,57 @@
                 <button data-nombre="20">20</button>
             </div>
 
-            <button id="btn-commencer" class="principal" disabled>Commencer</button>
+            <button id="btn-commencer" class="principal pousse-en-bas" disabled>Lancer la partie</button>
         </section>
 
         <!-- Écran 2 : écoute et saisie de la réponse -->
         <section id="ecran-question" class="ecran cache">
-            <p id="progression" class="discret"></p>
-            <button id="btn-ecouter" class="ecouter" disabled>Chargement…</button>
+            <div class="ligne-progression">
+                <p id="progression" class="numero"></p>
+                <p id="compteur-artistes" class="discret"></p>
+            </div>
+            <div class="barre"><div id="barre-remplie" class="barre-remplie"></div></div>
+
+            <div class="zone-ecoute">
+                <button id="btn-ecouter" class="vinyle" aria-label="Écouter l'extrait" disabled>
+                    <span class="sillons" aria-hidden="true"></span>
+                    <span class="etiquette" aria-hidden="true">
+                        <svg id="icone-lecture" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                        <svg id="icone-pause" class="cache" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg>
+                    </span>
+                </button>
+                <p id="etat-ecoute" class="discret">Chargement de l'extrait…</p>
+            </div>
 
             <!-- Étape 1 : l'artiste (obligatoire) -->
-            <label id="bloc-artiste">Artiste
-                <input id="saisie-artiste" type="text" autocomplete="off" autocapitalize="off"
-                       autocorrect="off" spellcheck="false" enterkeyhint="done">
+            <label id="bloc-artiste" class="champ">Artiste
+                <input id="saisie-artiste" type="text" placeholder="Qui chante ?" autocomplete="off"
+                       autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
             </label>
             <div id="artiste-trouve" class="resultat ok cache"></div>
 
             <!-- Étape 2 : le titre (bonus), seulement si l'artiste est trouvé -->
-            <label id="bloc-titre" class="cache">
+            <label id="bloc-titre" class="champ cache">
                 <span class="bonus">Bonus : tu as aussi le titre ?</span>
-                <input id="saisie-titre" type="text" autocomplete="off" autocapitalize="off"
-                       autocorrect="off" spellcheck="false" enterkeyhint="done">
+                <input id="saisie-titre" type="text" placeholder="Quel titre ?" autocomplete="off"
+                       autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
             </label>
 
-            <button id="btn-valider" class="principal">Valider</button>
+            <button id="btn-valider" class="principal pousse-en-bas">Valider</button>
             <button id="btn-passer" class="secondaire">Je ne sais pas</button>
         </section>
 
         <!-- Écran 3 : correction et fiche du morceau -->
         <section id="ecran-reponse" class="ecran cache">
-            <p id="progression-reponse" class="discret"></p>
-            <img id="pochette" alt="Pochette de l'album">
+            <p id="progression-reponse" class="numero"></p>
+            <div class="pochette-sur-disque">
+                <span class="disque-fond" aria-hidden="true"></span>
+                <img id="pochette" alt="Pochette de l'album">
+            </div>
             <div id="resultat-artiste" class="resultat"></div>
             <div id="resultat-titre" class="resultat"></div>
             <p id="details" class="discret"></p>
-            <button id="btn-suivant" class="principal">Suivant</button>
+            <button id="btn-suivant" class="principal pousse-en-bas">Morceau suivant</button>
         </section>
 
         <!-- Écran 4 : bilan de la partie -->
@@ -65,7 +101,7 @@
             <h1>Terminé !</h1>
             <p id="score-final" class="score"></p>
             <ul id="recap" class="recap"></ul>
-            <button id="btn-rejouer" class="principal">Nouvelle partie</button>
+            <button id="btn-rejouer" class="principal pousse-en-bas">Nouvelle partie</button>
         </section>
     </main>
 

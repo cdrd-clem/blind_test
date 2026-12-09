@@ -37,7 +37,7 @@ async function chargerCatalogue() {
     }
 
     const { morceaux, themes } = etat.catalogue;
-    $("resume-catalogue").textContent = `${morceaux.length} morceaux disponibles`;
+    $("resume-catalogue").textContent = `${morceaux.length} morceaux dans ta discothèque`;
 
     const liste = $("liste-themes");
     for (const theme of themes) {
@@ -51,7 +51,7 @@ async function chargerCatalogue() {
         caseACocher.value = theme;
 
         const texte = document.createElement("span");
-        texte.textContent = `${theme} (${nombre})`;
+        texte.textContent = `${theme} · ${nombre}`;
 
         etiquette.append(caseACocher, texte);
         liste.append(etiquette);
@@ -140,7 +140,10 @@ function poserQuestion() {
     const morceau = etat.partie[etat.index];
     const jeton = ++etat.jeton;
 
-    $("progression").textContent = `Morceau ${etat.index + 1} / ${etat.partie.length}`;
+    afficherNumero($("progression"));
+    const trouves = etat.resultats.filter((r) => r.okArtiste).length;
+    $("compteur-artistes").textContent = `${trouves} artiste${trouves > 1 ? "s" : ""} trouvé${trouves > 1 ? "s" : ""}`;
+    $("barre-remplie").style.width = `${(etat.index / etat.partie.length) * 100}%`;
     // On repart de l'étape 1 : l'artiste
     etat.etape = "artiste";
     etat.repArtiste = "";
@@ -155,7 +158,8 @@ function poserQuestion() {
     lecteur.removeAttribute("src");
     const boutonEcouter = $("btn-ecouter");
     boutonEcouter.disabled = true;
-    boutonEcouter.textContent = "Chargement…";
+    mettreAJourBoutonEcouter();
+    $("etat-ecoute").textContent = "Chargement de l'extrait…";
 
     afficherEcran("ecran-question");
 
@@ -165,7 +169,7 @@ function poserQuestion() {
             lecteur.src = adresse;
             lecteur.load();
             boutonEcouter.disabled = false;
-            boutonEcouter.textContent = "▶ Écouter";
+            $("etat-ecoute").textContent = "Pose le diamant · 30 s d'extrait";
         })
         .catch(() => {
             if (jeton !== etat.jeton) return;
@@ -189,11 +193,15 @@ $("btn-ecouter").addEventListener("click", () => {
 });
 
 function mettreAJourBoutonEcouter() {
-    const bouton = $("btn-ecouter");
+    const enLecture = !lecteur.paused && !lecteur.ended;
+    $("btn-ecouter").classList.toggle("tourne", enLecture);
+    $("icone-lecture").classList.toggle("cache", enLecture);
+    $("icone-pause").classList.toggle("cache", !enLecture);
+    $("btn-ecouter").setAttribute("aria-label", enLecture ? "Mettre en pause" : "Écouter l'extrait");
     if (!lecteur.getAttribute("src")) return;
-    if (lecteur.ended) bouton.textContent = "↻ Réécouter";
-    else if (lecteur.paused) bouton.textContent = "▶ Reprendre";
-    else bouton.textContent = "⏸ Pause";
+    if (enLecture) $("etat-ecoute").textContent = "Écoute en cours…";
+    else if (lecteur.ended) $("etat-ecoute").textContent = "Extrait terminé · touche pour réécouter";
+    else if (lecteur.currentTime > 0) $("etat-ecoute").textContent = "En pause";
 }
 lecteur.addEventListener("play", mettreAJourBoutonEcouter);
 lecteur.addEventListener("pause", mettreAJourBoutonEcouter);
@@ -219,12 +227,8 @@ function valider() {
             // Artiste trouvé : on propose le titre en bonus
             etat.etape = "titre";
             $("bloc-artiste").classList.add("cache");
-            const trouve = $("artiste-trouve");
-            trouve.textContent = "Artiste : ";
-            const fort = document.createElement("strong");
-            fort.textContent = morceau.artiste;
-            trouve.append(fort);
-            trouve.classList.remove("cache");
+            afficherResultat($("artiste-trouve"), "Artiste trouvé", morceau.artiste, "", true, true);
+            $("artiste-trouve").classList.remove("cache");
             $("bloc-titre").classList.remove("cache");
             $("btn-passer").textContent = "Passer le bonus";
             $("saisie-titre").focus();
@@ -303,14 +307,25 @@ function estCorrect(reponse, attendu) {
 // ---------------------------------------------------------------------------
 // Écran réponse
 // ---------------------------------------------------------------------------
+// Numéro du morceau : "Morceau 3" en gras, " / 10" plus pâle
+function afficherNumero(element) {
+    element.textContent = `Morceau ${etat.index + 1} `;
+    const total = document.createElement("span");
+    total.textContent = `/ ${etat.partie.length}`;
+    element.append(total);
+}
+
 // ok : true = trouvé, false = raté, null = pas tenté (simple information)
-function afficherResultat(element, libelle, attendu, reponse, ok) {
+function afficherResultat(element, libelle, valeur, reponse, ok, grande) {
     element.className = "resultat" + (ok === true ? " ok" : ok === false ? " ko" : "");
-    element.textContent = `${libelle} : `;
-    const fort = document.createElement("strong");
-    fort.textContent = attendu;
-    element.append(fort);
-    if (!ok && reponse.trim()) {
+    const ligneLibelle = document.createElement("p");
+    ligneLibelle.className = "libelle";
+    ligneLibelle.textContent = libelle;
+    const ligneValeur = document.createElement("p");
+    ligneValeur.className = "valeur" + (grande ? " grande" : "");
+    ligneValeur.textContent = valeur;
+    element.replaceChildren(ligneLibelle, ligneValeur);
+    if (ok === false && reponse.trim()) {
         const detail = document.createElement("small");
         detail.textContent = `Ta réponse : ${reponse}`;
         element.append(detail);
@@ -326,9 +341,9 @@ function terminerMorceau(repArtiste, okArtiste, repTitre, okTitre) {
 
     document.activeElement.blur(); // range le clavier du téléphone
 
-    $("progression-reponse").textContent = `Morceau ${etat.index + 1} / ${etat.partie.length}`;
-    afficherResultat($("resultat-artiste"), "Artiste", morceau.artiste, repArtiste, okArtiste);
-    afficherResultat($("resultat-titre"), okTitre === null ? "Titre" : "Titre (bonus)", morceau.titre, repTitre, okTitre);
+    afficherNumero($("progression-reponse"));
+    afficherResultat($("resultat-artiste"), okArtiste ? "Artiste trouvé" : "Artiste", morceau.artiste, repArtiste, okArtiste, true);
+    afficherResultat($("resultat-titre"), okTitre === null ? "Titre" : "Bonus titre", morceau.titre, repTitre, okTitre, false);
 
     const pochette = $("pochette");
     pochette.classList.toggle("cache", !morceau.pochette);
@@ -361,9 +376,9 @@ function afficherFin() {
 
     const score = $("score-final");
     if (total) {
-        score.textContent = `Artistes trouvés : ${artistes} / ${total}`;
+        score.textContent = `${artistes} / ${total} artistes`;
         const bonus = document.createElement("small");
-        bonus.textContent = `Bonus titres : ${titres}`;
+        bonus.textContent = `et ${titres} titre${titres > 1 ? "s" : ""} en bonus`;
         score.append(bonus);
     } else {
         score.textContent = "Aucun morceau n'a pu être joué.";
