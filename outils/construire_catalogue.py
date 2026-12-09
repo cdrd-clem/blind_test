@@ -59,8 +59,8 @@ SOURCES = [
     {"type": "playlist", "id": 1282483245, "themes": ["Pop"]},
     {"type": "playlist", "id": 1479458365, "themes": ["Pop"]},
     {"type": "playlist", "id": 8512471762 , "themes": ["Pop"]},
-    {"type": "playlist", "id": 2015058202, "themes": ["Disco"]},
-    {"type": "playlist", "id": 12566903723, "themes": ["Disco"]},
+    {"type": "playlist", "id": 2015058202, "themes": ["Disco & funk"]},
+    {"type": "playlist", "id": 12566903723, "themes": ["Disco & funk"]},
     {"type": "playlist", "id": 10153594502, "themes": ["Electro"]},
     {"type": "playlist", "id": 1902101402, "themes": ["Electro"]},
         # Variété française
@@ -70,20 +70,20 @@ SOURCES = [
     {"type": "artiste", "nom": "Claude François", "limite": 10, "themes": ["Variété française"]},
     {"type": "artiste", "nom": "Joe Dassin", "limite": 10, "themes": ["Variété française"]},
     {"type": "artiste", "nom": "Mylène Farmer", "limite": 10, "themes": ["Variété française"]},
-    {"type": "artiste", "nom": "Indochine", "limite": 10, "themes": ["Rock français"]},
-    {"type": "artiste", "nom": "Téléphone", "limite": 10, "themes": ["Rock français"]},
-    # Rap français
-    {"type": "artiste", "nom": "IAM", "limite": 10, "themes": ["Rap français"]},
-    {"type": "artiste", "nom": "MC Solaar", "limite": 10, "themes": ["Rap français"]},
-    {"type": "artiste", "nom": "Suprême NTM", "limite": 10, "themes": ["Rap français"]},
-    {"type": "artiste", "nom": "Orelsan", "limite": 10, "themes": ["Rap français"]},
-    {"type": "artiste", "nom": "Booba", "limite": 10, "themes": ["Rap français"]},
-    # Pop internationale
-    {"type": "artiste", "nom": "Michael Jackson", "limite": 10, "themes": ["Pop internationale"]},
-    {"type": "artiste", "nom": "Madonna", "limite": 10, "themes": ["Pop internationale"]},
-    {"type": "artiste", "nom": "ABBA", "limite": 10, "themes": ["Pop internationale"]},
-    {"type": "artiste", "nom": "Britney Spears", "limite": 10, "themes": ["Pop internationale"]},
-    {"type": "artiste", "nom": "Rihanna", "limite": 10, "themes": ["Pop internationale"]},
+    {"type": "artiste", "nom": "Indochine", "limite": 10, "themes": ["Rock"]},
+    {"type": "artiste", "nom": "Téléphone", "limite": 10, "themes": ["Rock"]},
+    # Rap
+    {"type": "artiste", "nom": "IAM", "limite": 10, "themes": ["Rap"]},
+    {"type": "artiste", "nom": "MC Solaar", "limite": 10, "themes": ["Rap"]},
+    {"type": "artiste", "nom": "Suprême NTM", "limite": 10, "themes": ["Rap"]},
+    {"type": "artiste", "nom": "Orelsan", "limite": 10, "themes": ["Rap"]},
+    {"type": "artiste", "nom": "Booba", "limite": 10, "themes": ["Rap"]},
+    # Pop
+    {"type": "artiste", "nom": "Michael Jackson", "limite": 10, "themes": ["Pop"]},
+    {"type": "artiste", "nom": "Madonna", "limite": 10, "themes": ["Pop"]},
+    {"type": "artiste", "nom": "ABBA", "limite": 10, "themes": ["Pop"]},
+    {"type": "artiste", "nom": "Britney Spears", "limite": 10, "themes": ["Pop"]},
+    {"type": "artiste", "nom": "Rihanna", "limite": 10, "themes": ["Pop"]},
     # Rock
     {"type": "artiste", "nom": "AC/DC", "limite": 10, "themes": ["Rock"]},
     {"type": "artiste", "nom": "The Beatles", "limite": 10, "themes": ["Rock"]},
@@ -91,14 +91,14 @@ SOURCES = [
     {"type": "artiste", "nom": "The Rolling Stones", "limite": 10, "themes": ["Rock"]},
     {"type": "artiste", "nom": "Oasis", "limite": 10, "themes": ["Rock"]},
     # Disco / funk
-    {"type": "artiste", "nom": "Bee Gees", "limite": 10, "themes": ["Disco et funk"]},
-    {"type": "artiste", "nom": "Earth, Wind & Fire", "limite": 10, "themes": ["Disco et funk"]},
-    {"type": "artiste", "nom": "Kool & The Gang", "limite": 10, "themes": ["Disco et funk"]},
-    {"type": "artiste", "nom": "Boney M.", "limite": 10, "themes": ["Disco et funk"]},
-    # Électro
-    {"type": "artiste", "nom": "David Guetta", "limite": 10, "themes": ["Électro"]},
-    {"type": "artiste", "nom": "Bob Sinclar", "limite": 10, "themes": ["Électro"]},
-    {"type": "artiste", "nom": "Avicii", "limite": 10, "themes": ["Électro"]},
+    {"type": "artiste", "nom": "Bee Gees", "limite": 10, "themes": ["Disco & funk"]},
+    {"type": "artiste", "nom": "Earth, Wind & Fire", "limite": 10, "themes": ["Disco & funk"]},
+    {"type": "artiste", "nom": "Kool & The Gang", "limite": 10, "themes": ["Disco & funk"]},
+    {"type": "artiste", "nom": "Boney M.", "limite": 10, "themes": ["Disco & funk"]},
+    # Electro
+    {"type": "artiste", "nom": "David Guetta", "limite": 10, "themes": ["Electro"]},
+    {"type": "artiste", "nom": "Bob Sinclar", "limite": 10, "themes": ["Electro"]},
+    {"type": "artiste", "nom": "Avicii", "limite": 10, "themes": ["Electro"]},
 
 ]
 
